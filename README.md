@@ -214,29 +214,13 @@ Accept / Reject
 Completed Donation
 ```
 
----
 
-## 📸 Screenshots
-
-Add screenshots of:
-
-- Home Page
-- Login
-- Dashboard
-- Find Donors
-- Request Blood
-- My Requests
-- Donor Requests
-- Profile
-
----
 
 ## 👩‍💻 Author
 
 **Thejaswini Gangavaram**
 
 - GitHub: https://github.com/Thejaswini2005
-- LinkedIn: *(Add your LinkedIn profile URL here)*
 
 ---
 
