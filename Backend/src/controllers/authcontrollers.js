@@ -94,10 +94,12 @@ const Login = async (req, res) => {
         );
 
         // Store token in cookie
+        console.log("NODE_ENV:", process.env.NODE_ENV);
+console.log("Cookie SameSite:", process.env.NODE_ENV === "production" ? "none" : "lax");
         res.cookie("token", token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production", // Change to true in production (HTTPS)
-            sameSite: "lax",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             maxAge: 7 * 24 * 60 * 60 * 1000,
         });
 
@@ -123,14 +125,15 @@ const Login = async (req, res) => {
 
 const logout = (req, res) => {
     res.clearCookie("token", {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-});
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    });
+
     res.status(200).json({
         success: true,
         message: "Logged out successfully",
     });
-}
+};
 
 module.exports = { Register, Login, logout };
